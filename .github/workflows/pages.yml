@@ -1,0 +1,44 @@
+# Optional: puts a playable copy at https://mkdanish.github.io/pontis-labs/
+# Turn it on once in Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Until then this workflow just does nothing useful; delete it if you would rather
+# not host a demo.
+name: Demo page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run standalone
+      - name: Lay out the site as the single file
+        run: |
+          mkdir -p _site
+          cp dist-standalone/PontisLabs.html _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
