@@ -3,6 +3,7 @@ import { store } from './store.js';
 import { DECKS, allCards } from '../study/decks.js';
 import LEGACY from '../study/legacy.js';
 import LEGACY2 from '../study/legacy2.js';
+import LEGACY3 from '../study/legacy3.js';
 const DAY = 86400000;
 export const IV = [0, 1, 3, 7, 16, 35, 80]; // days per box
 export const CARDS = allCards().filter((c) => c.a && c.a !== '—');
@@ -11,7 +12,7 @@ export const DECKMAP = Object.fromEntries(DECKS.map((d) => [d.id, d]));
 // progress saved under a card's earlier id still counts for the new card: the decks were rebuilt (legacy.js) and
 // later the card questions rewritten (legacy2.js), so an id is followed back through both
 const OLD = {};
-for (const L of [LEGACY, LEGACY2]) for (const [o, n] of Object.entries(L)) if (!OLD[n]) OLD[n] = o;
+for (const L of [LEGACY, LEGACY2, LEGACY3]) for (const [o, n] of Object.entries(L)) if (!OLD[n]) OLD[n] = o;
 export const stOf = (id) => { const C = store.data.srs.cards; for (let k = id, i = 0; k && i < 4; k = OLD[k], i++) if (C[k]) return C[k]; return null; };
 const isDue = (st, now = Date.now()) => !!st && st.due <= now;
 export const mastered = (st) => !!st && st.s >= 3;

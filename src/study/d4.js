@@ -96,7 +96,7 @@ export default [
       { q: 'Which command sets the hardware clock?', a: '`calendar set 14:30:00 9 Dec 2026`', alt: ['calendar set'] },
       { q: 'Which command copies the calendar time into the software clock?', a: '`clock read-calendar`', alt: ['clock read-calendar'] },
       { q: 'What does an asterisk before the time in `show clock` mean?', a: 'The time is not authoritative (not synchronised)' },
-      { q: 'What is the default time zone on Cisco devices?', a: 'UTC', alt: ['utc'] },
+      { q: 'With no clock timezone set, which time zone do a router’s timestamps use?', a: 'UTC', alt: ['utc'] },
     ],
   },
   {
@@ -369,7 +369,7 @@ export default [
       { q: 'Which command makes the router boot from a specific image?', a: '`boot system flash:image.bin`', alt: ['boot system'] },
       { q: 'What IOS file system type are flash: and usbflash:?', a: 'Disk', alt: ['disk'] },
       { q: 'What IOS file system type are tftp:, ftp: and scp:?', a: 'Network', alt: ['network'] },
-      { q: 'What are the three phases of a TFTP transfer?', a: 'Connection, data transfer, connection termination' },
+      { q: 'A TFTP transfer runs in three stages. Which are they, in order?', a: 'Connection, data transfer, connection termination' },
       { q: 'What IOS file system type is used for internal functions, such as system:?', a: 'Opaque', alt: ['opaque'] },
     ],
   },

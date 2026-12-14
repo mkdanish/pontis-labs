@@ -3,6 +3,7 @@ import { DECKS, allCards, asksOf, answerOk, tableQ } from '../src/study/decks.js
 import { OBJECTIVES, OBJ, LAB_OBJ } from '../src/study/blueprint.js';
 import LEGACY from '../src/study/legacy.js';
 import LEGACY2 from '../src/study/legacy2.js';
+import LEGACY3 from '../src/study/legacy3.js';
 import B1 from '../src/exam/bank1.js';
 import B2 from '../src/exam/bank2.js';
 import B3 from '../src/exam/bank3.js';
@@ -67,8 +68,12 @@ for (const o of OBJECTIVES) if (o.id !== 'F' && (per[o.id] || 0) < 3) fail(`obje
 for (const [lab, objs] of Object.entries(LAB_OBJ)) { if (!LABS.some((l) => l.id === lab)) fail('LAB_OBJ names unknown lab ' + lab); for (const o of objs) if (!OBJ[o]) fail(`lab ${lab}: unknown objective ${o}`); }
 for (const l of LABS) if (!LAB_OBJ[l.id]) fail('lab without objectives ' + l.id);
 // legacy ids point at real cards (directly, or through the ids of the question rewrite)
-for (const [o, n] of Object.entries(LEGACY2)) if (!ids.has(n)) fail(`legacy2 ${o} -> missing ${n}`);
-for (const [o, n] of Object.entries(LEGACY)) if (!ids.has(n) && !ids.has(LEGACY2[n])) fail(`legacy ${o} -> missing ${n}`);
-console.log(`${DECKS.length} decks, ${cards.length} cards, ${BANK.length} questions, ${Object.keys(LEGACY).length} + ${Object.keys(LEGACY2).length} legacy ids`);
+// a card whose question was rewritten more than once is followed forward through each map, as srs.js does backwards
+const FORWARD = { ...LEGACY2, ...LEGACY3 };
+const resolves = (n) => { for (let k = n, i = 0; k && i < 4; k = FORWARD[k], i++) if (ids.has(k)) return true; return false; };
+for (const [o, n] of Object.entries(LEGACY3)) if (!ids.has(n)) fail(`legacy3 ${o} -> missing ${n}`);
+for (const [o, n] of Object.entries(LEGACY2)) if (!resolves(n)) fail(`legacy2 ${o} -> ${n}, which leads nowhere`);
+for (const [o, n] of Object.entries(LEGACY)) if (!resolves(n)) fail(`legacy ${o} -> ${n}, which leads nowhere`);
+console.log(`${DECKS.length} decks, ${cards.length} cards, ${BANK.length} questions, ${Object.keys(LEGACY).length} + ${Object.keys(LEGACY2).length} + ${Object.keys(LEGACY3).length} legacy ids`);
 if (errs.length) { console.log(errs.join('\n')); process.exit(1); }
 console.log('content OK');
