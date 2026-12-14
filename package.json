@@ -1,0 +1,45 @@
+{
+  "name": "pontis-labs",
+  "version": "1.0.0",
+  "description": "CCNA 200-301 trainer: IOS command-line labs on simulated Cisco devices, flashcard drills, a subnetting trainer and practice exams. Runs in a browser, offline, from one HTML file.",
+  "keywords": [
+    "ccna",
+    "200-301",
+    "cisco",
+    "networking",
+    "study",
+    "flashcards",
+    "spaced-repetition",
+    "subnetting",
+    "lab",
+    "simulator",
+    "practice-exam"
+  ],
+  "homepage": "https://github.com/mkdanish/pontis-labs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mkdanish/pontis-labs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mkdanish/pontis-labs/issues"
+  },
+  "author": "Muhammad Khan",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "standalone": "node build.js --standalone",
+    "test": "node test/run-tests.js && node test/case.mjs && node test/decks.mjs",
+    "test:ui": "node build.js --standalone && node test/run-ui.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}
