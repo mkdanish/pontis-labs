@@ -183,7 +183,7 @@ function flashSession(root, cards, opt = {}) {
       b.focus({ preventScroll: true });
     }
     function keys(e) {
-      if (!root.isConnected) { document.removeEventListener('keydown', keys); return; }
+      if (!box.isConnected) { document.removeEventListener('keydown', keys); return; }
       if (gradeRow.hidden || e.target.tagName === 'INPUT') return;
       const g = { 1: 'again', 2: 'hard', 3: 'good', 4: 'easy' }[e.key];
       if (g) { e.preventDefault(); finish(g); }
